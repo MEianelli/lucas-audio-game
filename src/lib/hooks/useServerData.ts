@@ -10,7 +10,7 @@ export function useServerData(props: PageProps) {
   const resetStore = useStore((s) => s.resetStore);
 
   useEffect(() => {
-    updateRankData(props?.rank);
+    updateRankData(props?.rank ?? undefined);
     if (!props.user?.id) {
       resetStore();
       setLoading(false);

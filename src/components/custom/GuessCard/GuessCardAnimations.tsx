@@ -35,7 +35,7 @@ export const startShadow = keyframes({
 
 export const moveOutSide = keyframes({
   "0%": { translate: "0px 0px", opacity: 1 },
-  "80%": { translate: "0px 0px", opacity: 1 },
+  "70%": { translate: "0px 0px", opacity: 1 },
   "100%": { translate: "-300px 0px", opacity: 0 },
 });
 

@@ -68,6 +68,15 @@ const ContentBody = styled("div", {
   "@s": {
     fontSize: "12px",
   },
+  // Links in page text use the same purple as the breadcrumbs.
+  "& a": {
+    color: "#c084fc",
+    fontWeight: 700,
+    textDecoration: "none",
+  },
+  "& a:hover": {
+    textDecoration: "underline",
+  },
   "& h1": {
     fontSize: "22px",
     margin: "0 0 10px 0",

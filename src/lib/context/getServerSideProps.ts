@@ -5,12 +5,12 @@ import { parseCookies } from "@/utils/cookie";
 import { decryptData } from "@/utils/crypto";
 import { GetServerSideProps } from "next";
 import { PostgrestSingleResponse } from "@supabase/supabase-js";
-import { fetchRankBff } from "@/lib/apis/rank/fetchRankBff";
+import { getRankData } from "@/lib/rankData";
 import { RankData, User } from "@/types/types";
 
 export interface PageProps {
   user: User | null;
-  rank: RankData | undefined;
+  rank: RankData | null | undefined;
 }
 
 export const getServerSideProps: GetServerSideProps<PageProps> = async (context) => {
@@ -47,7 +47,7 @@ export const getServerSideProps: GetServerSideProps<PageProps> = async (context)
     }
   }
 
-  const rankData = await fetchRankBff(user?.id);
+  const rankData = (await getRankData(user?.id)) ?? null;
 
   return {
     props: {

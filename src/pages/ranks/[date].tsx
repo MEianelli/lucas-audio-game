@@ -1,5 +1,6 @@
 import { InfoPageLayout } from "@/components/custom/Misc/InfoPageLayout";
 import { SEO } from "@/components/custom/Misc/SEO";
+import { INDEX_RANK_PAGES } from "@/lib/seoIndexing";
 import { formatRankDate, getRankPosts, type RankPost } from "@/lib/ranks";
 import { styled } from "@/styles/stitches.config";
 import type { GetServerSideProps } from "next";
@@ -69,6 +70,7 @@ export default function RankByDatePage({ currentRank, previousRankDate, nextRank
         title={`Rank - ${currentRank.title}`}
         description="Filmguess weekly leaderboard ranking — see who topped the charts and claimed their spot in movie audio guessing history."
         canonicalUrl={`/ranks/${currentRank.date}`}
+        noIndex={!INDEX_RANK_PAGES}
       />
       <InfoPageLayout>
         <h1>{currentRank.title}</h1>

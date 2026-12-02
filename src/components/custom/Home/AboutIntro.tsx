@@ -2,15 +2,52 @@ import React from "react";
 import { styled } from "@/styles/stitches.config";
 import { BlurText } from "@/components/text/BlurText";
 
-const IntroWrapper = styled("section", {
+// Collapsible "What is FilmGuess?" box. Uses <details> so the text stays in the
+// HTML (Google still reads it) while only the title shows by default.
+const IntroWrapper = styled("details", {
   position: "relative",
-  padding: "24px",
+  padding: "14px 24px",
   margin: "20px auto",
   maxWidth: "90%",
   textAlign: "center",
   borderRadius: "16px",
-  border: "1px solid rgba(255, 255, 255, 0.1)",
   overflow: "hidden",
+  "&[open]": {
+    paddingBottom: "24px",
+  },
+  "&[open] .intro-chevron": {
+    transform: "rotate(180deg)",
+  },
+});
+
+const Summary = styled("summary", {
+  listStyle: "none",
+  cursor: "pointer",
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  gap: "10px",
+  position: "relative",
+  zIndex: 1,
+  userSelect: "none",
+  "&::-webkit-details-marker": {
+    display: "none",
+  },
+});
+
+const Chevron = styled("span", {
+  display: "inline-block",
+  color: "$white",
+  fontSize: "14px",
+  filter: "blur(0.7px)",
+  textShadow: "0 0 3px #ff8000d6, 0 0 5px #ffe4169e",
+  transition: "transform 0.2s ease",
+});
+
+const Body = styled("div", {
+  marginTop: "16px",
+  position: "relative",
+  zIndex: 1,
 });
 
 const BlurBg = styled("div", {
@@ -21,38 +58,48 @@ const BlurBg = styled("div", {
   zIndex: -1,
 });
 
+// Same glow as BlurText (footer links, headings), but as a normal wrapping paragraph.
 const IntroText = styled("p", {
+  fontFamily: "Parkinsans",
+  fontWeight: 800,
   fontSize: "15px",
   lineHeight: "1.6",
-  color: "rgba(255, 255, 255, 0.8)",
-  marginBottom: "16px",
-  position: "relative",
-  zIndex: 1,
+  color: "$white",
+  filter: "blur(0.7px)",
+  textShadow: "0 0 3px #ff8000d6, 0 0 5px #ffe4169e",
+  margin: "0 0 14px",
+  "&:last-child": {
+    marginBottom: 0,
+  },
 });
 
 export function AboutIntro() {
   return (
     <IntroWrapper>
       <BlurBg />
-      <div style={{ marginBottom: "16px", position: "relative", zIndex: 1, display: "inline-block" }}>
-        <BlurText title="What is FilmGuess?" css={{ fontSize: "24px", color: "$white" }} />
-      </div>
-      <IntroText>
-        FilmGuess is the ultimate interactive movie audio quiz game designed for cinema lovers and trivia enthusiasts.
-        Test your knowledge of the most iconic movie quotes and sounds in cinematic history. Whether you are a fan of
-        classic films, modern blockbusters, or indie gems, our curated audio excerpts will challenge your memory and
-        recognition skills.
-      </IntroText>
-      <IntroText>
-        To play, simply listen to the short audio clip and select the correct movie title from the four options
-        provided. Act fast—the clock is ticking! Rack up points for consecutive correct answers and climb the global
-        leaderboards to prove you are the ultimate film buff.
-      </IntroText>
-      <IntroText style={{ marginBottom: 0 }}>
-        Dive into our weekly updated selection of quotes and scenes. It&apos;s more than just a game; it&apos;s a celebration
-        of the unforgettable moments that make us love the movies. Ready to accept the challenge? Hit play and let
-        the movie magic begin!
-      </IntroText>
+      <Summary>
+        <h2 style={{ margin: 0, fontSize: "inherit", display: "inline-block" }}>
+          <BlurText title="What is FilmGuess?" css={{ fontSize: "20px" }} />
+        </h2>
+        <Chevron className="intro-chevron" aria-hidden="true">
+          ▼
+        </Chevron>
+      </Summary>
+      <Body>
+        <IntroText>
+          FilmGuess is a movie quiz you play with your ears. Listen to a short audio clip from a film and pick the
+          right title out of four options.
+        </IntroText>
+        <IntroText>
+          Tap the image to hear the clip, as many times as you want. A right answer adds a point to your score. A
+          wrong answer costs a point and one of your three lives.
+        </IntroText>
+        <IntroText>Out of lives? They come back the next day, so you can try again tomorrow.</IntroText>
+        <IntroText>
+          Log in to save your score and climb the leaderboard against other players. How well do you really know
+          your movies?
+        </IntroText>
+      </Body>
     </IntroWrapper>
   );
 }

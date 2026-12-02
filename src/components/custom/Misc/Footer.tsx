@@ -6,7 +6,6 @@ import { InstagramLogo, TikTokLogo } from "@/components/icons/logos";
 const FooterContainer = styled("footer", {
   padding: "20px 18px",
   marginTop: "auto",
-  borderTop: "1px solid rgba(255, 255, 255, 0.1)",
   "@s": {
     padding: "16px 12px",
   },
@@ -70,20 +69,22 @@ export function Footer() {
             <FooterLink href="/ranks">
               <BlurText title="Ranks" css={{ fontSize: "14px" }} />
             </FooterLink>
-            <FooterLink href="/privacy-policy">
-              <BlurText title="Policy" css={{ fontSize: "14px" }} />
-            </FooterLink>
-            <FooterLink href="/terms">
-              <BlurText title="Terms" css={{ fontSize: "14px" }} />
-            </FooterLink>
             <FooterLink href="/faq">
               <BlurText title="FAQ" css={{ fontSize: "14px" }} />
             </FooterLink>
+          </FlexR>
+          <FlexR css={{ gap: 16, justifyContent: "center", flexWrap: "wrap", marginTop: 8 }}>
             <FooterLink href="/about">
               <BlurText title="About" css={{ fontSize: "14px" }} />
             </FooterLink>
             <FooterLink href="/contact">
               <BlurText title="Contact" css={{ fontSize: "14px" }} />
+            </FooterLink>
+            <FooterLink href="/privacy-policy">
+              <BlurText title="Policy" css={{ fontSize: "14px" }} />
+            </FooterLink>
+            <FooterLink href="/terms">
+              <BlurText title="Terms" css={{ fontSize: "14px" }} />
             </FooterLink>
           </FlexR>
         </FooterNav>
