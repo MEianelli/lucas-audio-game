@@ -69,7 +69,9 @@ No new variables. The flow reuses:
    `GET /api/auth/callback?code=...`.
 4. Callback exchanges the code for a session (sets `sb-*` cookies), then
    finds-or-creates the row in `public.users` matched by `auth_id`
-   (nickname derived from the Google profile name / email).
+   (nickname = first 5 letters/digits of the email + 3 random digits, e.g.
+   `joaos482`. The real name and full email are never used, since names are
+   public on the leaderboard).
 5. `getServerSideProps` checks the Supabase session first, then falls back to
    the legacy encrypted cookie — existing password accounts keep working.
 
