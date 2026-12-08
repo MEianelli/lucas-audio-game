@@ -11,6 +11,9 @@ export const FEEDBACK_MS = 600;
 // waits on the network: the next card is already loaded when we advance.
 const BUFFER = 3;
 
+// Pause before retrying after a failed card request.
+const RETRY_MS = 2000;
+
 export function useFetchCards(loading: boolean) {
   const hitids = useStore((s) => s.hitids);
   const missids = useStore((s) => s.missids);
@@ -39,18 +42,22 @@ export function useFetchCards(loading: boolean) {
     setFetching(true);
     const excludeIds = [...hitids, ...missids, ...cards.map((card) => card.card_id)];
 
-    fetchFilteredCardsBff("movie", BUFFER - cards.length, excludeIds)
-      .then((data: Card[]) => {
-        if (!data?.length) {
-          setExhausted(true);
-          return;
-        }
+    fetchFilteredCardsBff("movie", BUFFER - cards.length, excludeIds).then((data) => {
+      if (data === null) {
+        // Network or server error: try again shortly instead of giving up.
+        setTimeout(() => setFetching(false), RETRY_MS);
+        return;
+      }
+      if (data.length === 0) {
+        setExhausted(true); // the server answered: no unseen cards left
+      } else {
         setCards((queue) => {
           const ids = new Set(queue.map((card) => card.card_id));
           return [...queue, ...data.filter((card) => !ids.has(card.card_id))];
         });
-      })
-      .finally(() => setFetching(false));
+      }
+      setFetching(false);
+    });
     //eslint-disable-next-line
   }, [loading, fetching, exhausted, cards.length]);
 
