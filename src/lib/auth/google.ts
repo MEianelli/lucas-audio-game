@@ -16,8 +16,11 @@ export function isDirectGoogleEnabled() {
   return Boolean(googleClientId && googleClientSecret);
 }
 
+// Google requires an exact match with the URI registered in Google Cloud, so
+// strip any trailing slash from the base URL (production has one) to avoid "//api".
 export function googleRedirectUri() {
-  return `${process.env.NEXT_PUBLIC_APP_URL}/api/auth/google/callback`;
+  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL ?? "").replace(/\/+$/, "");
+  return `${baseUrl}/api/auth/google/callback`;
 }
 
 export function randomToken() {
