@@ -34,6 +34,7 @@ const Container = styled("div", {
   justifyContent: "center",
   alignItems: "center",
   position: "relative",
+  margin: 0,
 });
 
 const common = {
@@ -80,9 +81,9 @@ const Green = styled("p", {
   color: "rgb(0, 255, 0)",
 });
 
-export const StrongBlurText = ({ title, css }: { title: string; css?: CSS }) => {
+export const StrongBlurText = ({ title, css, as }: { title: string; css?: CSS; as?: "h1" | "h2" | "div" }) => {
   return (
-    <Container css={{ ...css }}>
+    <Container as={as} css={{ ...css }}>
       {title}
       <MainText css={{ ...css }}>{title}</MainText>
       <Forte css={{ ...css }}>{title}</Forte>

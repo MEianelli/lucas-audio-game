@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ButtonClean } from "@/components/buttons/buttons";
 import { ImageCss } from "@/components/image/Image";
-import useSound from "use-sound";
 import { ASPECT_R, storageBaseUrl } from "@/lib/contants";
 import { type Card } from "@/types/types";
 import { useAnsState } from "@/lib/hooks/useAnsState";
@@ -10,6 +9,7 @@ import { BlurText } from "@/components/text/BlurText";
 import { BarsAudioWave } from "@/components/icons/barsAudioWave/BarsAudioWave";
 import { pulseBrilho } from "./GuessCardAnimations";
 import { useStore } from "@/lib/store";
+import { useCardAudio } from "@/lib/hooks/useCardAudio";
 
 export const GuessCard = ({ cards }: { cards: Card[] }) => {
   const lifes = useStore((s) => s.lifes);
@@ -18,16 +18,11 @@ export const GuessCard = ({ cards }: { cards: Card[] }) => {
 
   const soundUrl = `${storageBaseUrl}/${cards[0]?.audio_src}`;
 
-  const [isPlaying, setIsPlaying] = useState(false);
+  const upcomingUrls = cards.slice(1).map((card) => `${storageBaseUrl}/${card.audio_src}`);
+  const { play, stop, isPlaying } = useCardAudio(soundUrl, upcomingUrls);
+
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
   const autoPlayTimeoutRef = useRef<NodeJS.Timeout>(null);
-
-  const [play, { stop }] = useSound(soundUrl, {
-    onplay: () => setIsPlaying(true),
-    onstop: () => setIsPlaying(false),
-    onend: () => setIsPlaying(false),
-    interrupt: true,
-  });
 
   useEffect(() => {
     return () => {
@@ -67,17 +62,17 @@ export const GuessCard = ({ cards }: { cards: Card[] }) => {
     }
 
     autoPlayTimeoutRef.current = setTimeout(() => {
-      stop();
       play();
-    }, 400);
+    }, 150);
   }, [soundUrl, hasUserInteracted, play, stop, noLifes]);
 
   useEffect(() => {
+    if (state === "neutral") return; // only stop once the card is answered
     const timer = setTimeout(() => stop(), 200);
     return () => clearTimeout(timer);
   }, [state, stop]);
 
-  if (!cards.length || cards.length < 2) return null;
+  if (!cards.length) return null;
 
   return (
     <ButtonClean
@@ -98,17 +93,20 @@ export const GuessCard = ({ cards }: { cards: Card[] }) => {
         zIndex: "10",
       }}
     >
-      <ImageCss
-        src={`${storageBaseUrl}/${cards[1]?.image_src}`}
-        alt={"hidden"}
-        width={200}
-        height={120}
-        priority={true}
-        css={{
-          display: "none",
-          pointerEvents: "none",
-        }}
-      />
+      {cards.slice(1).map((card) => (
+        <ImageCss
+          key={card.card_id}
+          src={`${storageBaseUrl}/${card.image_src}`}
+          alt={"hidden"}
+          width={200}
+          height={120}
+          priority={true}
+          css={{
+            display: "none",
+            pointerEvents: "none",
+          }}
+        />
+      ))}
       <ImageCss
         src={`${storageBaseUrl}/${cards[0]?.image_src}`}
         alt={cards[0]?.image_src ?? ""}
@@ -151,7 +149,7 @@ export const GuessCard = ({ cards }: { cards: Card[] }) => {
           transform: "translate(-50%, -50%)",
         }}
       >
-        {!isPlaying && <BlurText title="Play ▶" css={{ fontSize: "14px", color: "white", filter: "blur(0.6px)" }} />}
+        {!isPlaying && <BlurText title="Play ▶" css={{ fontSize: "14px" }} />}
       </Div>
       <Div
         css={{

@@ -35,7 +35,7 @@ export function SEO({
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
       <meta name="author" content="Filmguess" />
-      <meta name="robots" content={noIndex ? "noindex, nofollow" : "index, follow"} />
+      <meta name="robots" content={noIndex ? "noindex, follow" : "index, follow"} />
 
       {/* Canonical URL */}
       {canonical && <link rel="canonical" href={canonical} />}

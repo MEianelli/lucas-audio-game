@@ -23,22 +23,8 @@ const IconWrapper = styled(FlexC, {
   width: "42px",
 });
 
-export function HomeHeader() {
-  const lifes = useStore((s) => s.lifes);
-    const setModalOption = useStore((s) => s.setModalOption);
-
-  return (
-    <FlexR sb css={{ padding: "10px 18px 0px 18px" }}>
-      <StrongBlurText title="Filmguess" css={{ fontSize: "32px", flex: 0, userSelect: "none" }} />
-      <FlexR cc css={{ gap: 6, cursor: "pointer" }} onClick={() => setModalOption("noLifesHome")}>
-          <IconsText title={lifes.toString()} variant="red" />
-          <Heart size={"30px"} />
-      </FlexR>
-    </FlexR>
-  );
-}
-
-export function GameHeader() {
+// Shared header for the home and game screens, so it stays put when navigating.
+export function GameHeader({ isHome = false }: { isHome?: boolean }) {
   const lifes = useStore((s) => s.lifes);
   const score = useStore((s) => s.score);
   const name = useStore((s) => s.name);
@@ -50,14 +36,14 @@ export function GameHeader() {
   }
 
   useEffect(() => {
-    if (lifes <= 0) {
+    if (lifes <= 0 && !isHome) {
       setTimeout(sendHome, 1000);
     }
     //eslint-disable-next-line
   }, [lifes]);
 
   function handleIconsClick() {
-    if (lifes <= 0) {
+    if (lifes <= 0 && !isHome) {
       sendHome();
     }
   }
@@ -67,9 +53,13 @@ export function GameHeader() {
       <FlexR css={{ justifyContent: "space-between" }}>
         <FlexC css={{ justifyContent: "flex-start" }}>
           <FlexR css={{ alignItems: "center", gap: "8px" }}>
-            <ButtonClean onClick={sendHome}>
-              <StrongBlurText title="Filmguess" css={{ fontSize: "28px" }} />
-            </ButtonClean>
+            {isHome ? (
+              <StrongBlurText as="h1" title="Filmguess" css={{ fontSize: "28px", userSelect: "none" }} />
+            ) : (
+              <ButtonClean onClick={sendHome}>
+                <StrongBlurText title="Filmguess" css={{ fontSize: "28px" }} />
+              </ButtonClean>
+            )}
             <GameTooltip content="Click on the image to listen to the movie audio. Choose the correct answer from the 4 options. Getting it right increases your score, getting it wrong makes you lose a life.">
               <Info size="18px" />
             </GameTooltip>

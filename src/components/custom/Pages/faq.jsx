@@ -98,7 +98,7 @@ export default function FaqContent() {
       Collaborations can range from themed challenges to content partnerships.
       </p>
       <p>
-      Send us a message on Instagram or TikTok, or contact us by <a href="filmguessofficial@gmail.com">email</a>.
+      Send us a message on Instagram or TikTok, or contact us by <a href="mailto:filmguessofficial@gmail.com">email</a>.
       Let’s talk and see what we can build together.
       </p>
 
@@ -142,7 +142,7 @@ export default function FaqContent() {
       </p>
       <p>
       Send us a message on Instagram or TikTok,
-      or reach out by <a href="filmguessofficial@gmail.com">email</a> with your suggestion.
+      or reach out by <a href="mailto:filmguessofficial@gmail.com">email</a> with your suggestion.
       Your idea might become the next challenge players try to solve.
       </p>
       <p>

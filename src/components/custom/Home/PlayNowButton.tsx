@@ -98,7 +98,7 @@ export function PlayNowButton() {
       >
         <BlurText
           title={`Play`}
-          css={{ fontSize: "32px", color: "white", filter: "blur(0.6px)", textTransform: "capitalize" }}
+          css={{ fontSize: "32px" }}
         />
       </Div>
       <Div

@@ -21,11 +21,12 @@ export const GuessCardsSkeleton = () => {
   return (
     <FlexC
       css={{
-        padding: "0px 20px",
+        // Same box as the home Play button (PlayAndRank), so the card lands exactly where Play was.
+        padding: "18px 15px 0px",
         alignItems: "center",
         gap: 12,
         width: "100%",
-        margin: "auto",
+        margin: "0 auto",
         position: "relative",
       }}
     >

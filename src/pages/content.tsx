@@ -43,7 +43,7 @@ const Content = (props: PageProps) => {
         canonicalUrl="/content"
       />
       <Container id="main-content">
-        <FlexC css={{ gap: "6px", minHeight: "100vh" }}>
+        <FlexC css={{ minHeight: "100vh" }}>
           <GameHeader />
           {cardsReady ? <GuessCards cards={cards} /> : <GuessCardsSkeleton />}
           {!cardsReady && (

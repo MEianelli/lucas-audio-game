@@ -9,6 +9,7 @@ export function Disclaimer() {
         width: "100%",
         padding: 10,
         fontWeight: "lighter",
+        textAlign: "center",
         maxWidth: "$cell",
         zIndex: 1,
       }}

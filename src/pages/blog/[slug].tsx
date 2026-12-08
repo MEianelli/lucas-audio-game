@@ -1,6 +1,7 @@
 import Head from "next/head";
 import { InfoPageLayout } from "@/components/custom/Misc/InfoPageLayout";
 import { SEO } from "@/components/custom/Misc/SEO";
+import { INDEX_BLOG_POSTS } from "@/lib/seoIndexing";
 import { estimateReadingTime, excerptFromHtml, formatPostDate, getBlogPosts, type BlogPost } from "@/lib/posts";
 import { styled } from "@/styles/stitches.config";
 import type { GetServerSideProps } from "next";
@@ -154,6 +155,7 @@ export default function BlogArticlePage({
         title={currentPost.title}
         description={excerptFromHtml(currentPost.html) || "Filmguess weekly blog: movie rankings, audio guessing challenges, film insights, and community highlights."}
         canonicalUrl={`/blog/${currentPost.slug}`}
+        noIndex={!INDEX_BLOG_POSTS}
       />
       <Head>
         <script

@@ -18,9 +18,11 @@ export const fetchFilteredCardsSsr = async (
     }
   );
 
+  // Throw instead of returning [] so the API route answers 500. An empty 200
+  // means "no unseen cards left" to the game, which then stops fetching.
   if (error || !data) {
     console.error("Error fetching cards:", error);
-    return [];
+    throw new Error(error?.message ?? "get_filtered_cards returned no data");
   }
 
   const parsedData = data.map((card) => {

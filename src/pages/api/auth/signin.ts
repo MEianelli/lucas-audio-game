@@ -1,6 +1,15 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import { createSupabaseServerClient } from "@/lib/supabaseServer";
 import type { Provider } from "@supabase/supabase-js";
+import {
+  NONCE_COOKIE,
+  STATE_COOKIE,
+  buildGoogleAuthUrl,
+  hashNonce,
+  isDirectGoogleEnabled,
+  randomToken,
+  tempCookie,
+} from "@/lib/auth/google";
 
 const ALLOWED_PROVIDERS: Provider[] = ["google"];
 
@@ -13,6 +22,16 @@ async function SignIn(req: NextApiRequest, res: NextApiResponse) {
     return res.redirect("/?auth_error=invalid_provider");
   }
 
+  // Direct flow: Google redirects back to our own domain, so the consent
+  // screen shows filmguess.com instead of the Supabase project URL.
+  if (provider === "google" && isDirectGoogleEnabled()) {
+    const state = randomToken();
+    const rawNonce = randomToken();
+    res.setHeader("Set-Cookie", [tempCookie(STATE_COOKIE, state), tempCookie(NONCE_COOKIE, rawNonce)]);
+    return res.redirect(buildGoogleAuthUrl(state, hashNonce(rawNonce)));
+  }
+
+  // Fallback: Supabase-hosted OAuth (used when GOOGLE_CLIENT_ID/SECRET are not set).
   const supabase = createSupabaseServerClient(req, res);
 
   const { data, error } = await supabase.auth.signInWithOAuth({

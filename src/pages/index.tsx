@@ -1,6 +1,6 @@
 import { Container } from "@/components/containers/containers";
 import { DialogModal } from "@/components/custom/Modal/modal";
-import { HomeHeader } from "@/components/custom/Header/Header";
+import { GameHeader } from "@/components/custom/Header/Header";
 import { PlayAndRank } from "@/components/custom/Home/PlayAndRank";
 import { LoginButton } from "@/components/custom/Home/LoginButton";
 import { AboutIntro } from "@/components/custom/Home/AboutIntro";
@@ -58,7 +58,7 @@ export default function Home(props: PageProps) {
       </Head>
       <Container id="main-content">
         <FlexC css={{ minHeight: "100vh", flexDirection: "column" }}>
-          <HomeHeader />
+          <GameHeader isHome />
           <PlayAndRank />
           <LoginButton />
           <AboutIntro />
